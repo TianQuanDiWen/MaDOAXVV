@@ -304,7 +304,11 @@ func TestEndToEndMaaFramework_OCRLog(t *testing.T) {
 		t.Fatalf("NewBlankController failed: %v", err)
 	}
 	defer ctrl.Destroy()
-	if !ctrl.PostConnect().Wait().Success() {
+	connJob, err := ctrl.PostConnect()
+	if err != nil {
+		t.Fatalf("ctrl.PostConnect failed: %v", err)
+	}
+	if !connJob.Wait().Success() {
 		t.Fatalf("ctrl.PostConnect failed")
 	}
 
@@ -362,7 +366,10 @@ func TestEndToEndMaaFramework_OCRLog(t *testing.T) {
 	pipeline.AddNode(execNode)
 	pipeline.AddNode(logNode)
 
-	job := tasker.PostTask(execNode.Name, pipeline)
+	job, err := tasker.PostTask(execNode.Name, pipeline)
+	if err != nil {
+		t.Fatalf("tasker.PostTask failed: %v", err)
+	}
 	if !job.Wait().Success() {
 		t.Fatalf("task execution failed")
 	}

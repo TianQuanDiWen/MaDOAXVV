@@ -160,7 +160,10 @@ func (r *Runner) getImage(ctx *maa.Context) (image.Image, error) {
 		return img, nil
 	}
 
-	job := ctrl.PostScreencap()
+	job, err := ctrl.PostScreencap()
+	if err != nil {
+		return nil, fmt.Errorf("screencap failed: %w", err)
+	}
 	if job != nil && job.Wait().Success() {
 		return ctrl.CacheImage()
 	}

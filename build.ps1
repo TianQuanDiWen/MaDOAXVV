@@ -1,6 +1,6 @@
 param(
     [string]$ConfigPath = "build.config.json",
-    [ValidateSet("Build", "Clean")]
+    [ValidateSet("Build", "Clean", "UpdateDeps")]
     [string]$Action = "",
     [string]$Target = "",
     [string]$Version = "",
@@ -121,12 +121,17 @@ function Select-LocalAction {
             Number = "2"
             Value = "Clean"
             Label = "Clean local build resources"
+        },
+        [PSCustomObject]@{
+            Number = "3"
+            Value = "UpdateDeps"
+            Label = "Update dependencies and build"
         }
     )
     $SelectedIndex = 0
 
     Write-Host ""
-    Write-Host "Select an action (arrow keys and Enter, or press 1/2):"
+    Write-Host "Select an action (arrow keys and Enter, or press 1/2/3):"
     $MenuTop = [Console]::CursorTop
 
     while ($true) {
@@ -161,6 +166,10 @@ function Select-LocalAction {
             { $_ -in @("D2", "NumPad2") } {
                 Write-Host ""
                 return "Clean"
+            }
+            { $_ -in @("D3", "NumPad3") } {
+                Write-Host ""
+                return "UpdateDeps"
             }
             "Enter" {
                 Write-Host ""
@@ -523,8 +532,15 @@ try {
         Remove-SafeDirectory -Path $OutputDir -Quiet
     }
 
+    if ($ResolvedAction -eq "UpdateDeps") {
+        $UpdateDeps = $true
+        $ResolvedAction = "Build"
+    }
+
     if ($UpdateDeps) {
-        Write-Step "Updating dependencies: clearing cached MXU"
+        Write-Step "Updating dependencies: clearing MaaFramework and cached MXU"
+        Remove-SafeDirectory -Path $DepsBin -Quiet
+        Remove-SafeDirectory -Path $DepsAgentBinary -Quiet
         Remove-SafeDirectory -Path $MxuDir -Quiet
     }
 
@@ -583,7 +599,7 @@ try {
             Write-Step "Running Go checks"
             Invoke-NativeCommand `
                 -FilePath $Go `
-                -Arguments @("test", "./...")
+                -Arguments @("test", "./agent/...")
 
             Write-Step "Running resource checks"
             Invoke-NativeCommand `

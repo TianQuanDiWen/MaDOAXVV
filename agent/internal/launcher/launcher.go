@@ -90,8 +90,12 @@ func run(cfg config) error {
 	}
 	defer resource.Destroy()
 	logf("loading launcher OCR resource")
-	if job := resource.PostBundle(paths.Resource).Wait(); !job.Success() {
-		return fmt.Errorf("load resource failed with status %s", job.Status())
+	resJob, err := resource.PostBundle(paths.Resource)
+	if err != nil {
+		return fmt.Errorf("post resource bundle: %w", err)
+	}
+	if !resJob.Wait().Success() {
+		return fmt.Errorf("load resource failed with status %s", resJob.Status())
 	}
 
 	logf("starting game through Steam: %s", cfg.steamURI)
@@ -221,8 +225,12 @@ func clickStartGame(resource *maa.Resource, window *maa.DesktopWindow) (bool, er
 		return false, fmt.Errorf("create launcher controller: %w", err)
 	}
 	defer controller.Destroy()
-	if job := controller.PostConnect().Wait(); !job.Success() {
-		return false, fmt.Errorf("connect launcher controller failed with status %s", job.Status())
+	connJob, err := controller.PostConnect()
+	if err != nil {
+		return false, fmt.Errorf("post connect launcher controller: %w", err)
+	}
+	if !connJob.Wait().Success() {
+		return false, fmt.Errorf("connect launcher controller failed with status %s", connJob.Status())
 	}
 
 	tasker, err := maa.NewTasker()
@@ -240,7 +248,11 @@ func clickStartGame(resource *maa.Resource, window *maa.DesktopWindow) (bool, er
 		return false, errors.New("launcher tasker was not initialized")
 	}
 
-	job := tasker.PostTask(launcherEntry).Wait()
+	job, err := tasker.PostTask(launcherEntry)
+	if err != nil {
+		return false, fmt.Errorf("post launcher OCR task: %w", err)
+	}
+	job.Wait()
 	if !job.Success() {
 		return false, fmt.Errorf("launcher OCR task failed with status %s", job.Status())
 	}

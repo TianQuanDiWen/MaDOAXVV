@@ -36,12 +36,12 @@ type stage struct {
 // EvasionSink 按候选列表的整轮结果计数，并在鼠标可能遮挡识别时尝试退避。
 type EvasionSink struct {
 	mu     sync.Mutex
-	stages map[uint64]*stage
+	stages map[int64]*stage
 }
 
 // NewEvasionSink 创建防遮挡事件监听器。
 func NewEvasionSink() *EvasionSink {
-	return &EvasionSink{stages: make(map[uint64]*stage)}
+	return &EvasionSink{stages: make(map[int64]*stage)}
 }
 
 // OnNodeNextList 处理候选列表事件。候选全部失败算一轮，任一候选命中即清零。
@@ -135,7 +135,7 @@ func (s *EvasionSink) recordRound(status maa.EventStatus, detail maa.NodeNextLis
 }
 
 // beginMove 在锁内确认阶段未变并登记移动尝试，实际动作在锁外执行。
-func (s *EvasionSink) beginMove(taskID uint64, current *stage) bool {
+func (s *EvasionSink) beginMove(taskID int64, current *stage) bool {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	if s.stages[taskID] != current || current.attempted {
