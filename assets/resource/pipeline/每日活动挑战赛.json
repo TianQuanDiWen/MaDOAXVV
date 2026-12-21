@@ -67,6 +67,9 @@
         "focus": {
             "Node.Recognition.Succeeded": "日活动赛：SSS+没有可挑战比赛 任务结束"
         },
+        "next": [
+            "公共_返回主页"
+        ],
         "$__mpe_code": {
             "position": {
                 "x": 3263,
@@ -275,6 +278,9 @@
         "focus": {
             "Node.Recognition.Succeeded": "日活动赛：没有可挑战比赛 任务结束"
         },
+        "next": [
+            "公共_返回主页"
+        ],
         "$__mpe_code": {
             "position": {
                 "x": 2629,
@@ -457,15 +463,7 @@
         },
         "pre_wait_freezes": 1000,
         "action": {
-            "type": "Click",
-            "param": {
-                "target_offset": [
-                    20,
-                    10,
-                    -52,
-                    -15
-                ]
-            }
+            "type": "Click"
         },
         "post_wait_freezes": 1000,
         "timeout": 10000,

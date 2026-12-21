@@ -3,41 +3,65 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1794086686022,
+            "lastSyncTime": 1797879908025,
             "isModifiedExternally": false,
             "isDeleted": false,
             "filePath": "D:\\Projects\\Python\\MaDOAXVV\\assets\\resource\\pipeline\\领取邮件与任务奖励.json",
             "savedViewport": {
-                "x": -541,
-                "y": 527,
-                "zoom": 0.29
+                "x": -1013,
+                "y": 502,
+                "zoom": 0.38
             },
             "filename": "领取邮件与任务奖励",
-            "version": "v2.1.1"
+            "version": "v2.2.0"
         }
     },
     "$__mpe_group_领取任务奖励_领取邮件与任务奖励": {
         "$__mpe_code": {
             "position": {
-                "x": 1984,
-                "y": -951
+                "x": 1654,
+                "y": -931
             },
             "color": "blue",
             "childrenLabels": [
                 "领取_任务领完",
                 "领取_加载中重试",
                 "领取_岛主",
-                "领取_点击确认",
+                "领取_检查可领取",
                 "领取_每周",
                 "领取_每日",
-                "领取_检查可领取",
-                "领取_页面内全部领取",
                 "领取_点击任务",
                 "领取_点击活动",
-                "领取_确认不存在结束"
+                "领取_点击确认",
+                "领取_确认不存在结束",
+                "领取_页面内全部领取"
             ],
             "width": 1745,
             "height": 935
+        }
+    },
+    "$__mpe_group_领取信箱奖励_领取邮件与任务奖励": {
+        "$__mpe_code": {
+            "position": {
+                "x": 3791,
+                "y": -947
+            },
+            "color": "green",
+            "childrenLabels": [
+                "领取_信箱",
+                "领取_信箱_全部领取",
+                "领取_信箱_加载中重试",
+                "领取_信箱_检查可领取",
+                "领取_信箱_点击确认",
+                "领取_信箱_确认已经在信箱",
+                "领取_信箱_确认无道具",
+                "领取_信箱_结束",
+                "领取_信箱_达到上限",
+                "领取_开始领取信箱",
+                "领取_结束"
+            ],
+            "width": 1918,
+            "height": 1287
         }
     },
     "领取_任务领完": {
@@ -61,8 +85,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 3431,
-                "y": -867
+                "x": 3101,
+                "y": -847
             }
         }
     },
@@ -122,6 +146,11 @@
         "action": {
             "type": "Click"
         },
+        "next": [
+            "领取_信箱_达到上限",
+            "[JumpBack]领取_信箱_点击确认",
+            "领取_信箱_确认已经在信箱"
+        ],
         "$__mpe_code": {
             "position": {
                 "x": 5108,
@@ -162,8 +191,10 @@
             }
         },
         "next": [
-            "领取_信箱_全部领取",
-            "[JumpBack]领取_信箱_点击确认"
+            "领取_信箱_达到上限",
+            "[JumpBack]领取_信箱_点击确认",
+            "领取_信箱_确认无道具",
+            "领取_信箱_全部领取"
         ],
         "$__mpe_code": {
             "position": {
@@ -174,12 +205,17 @@
     },
     "领取_信箱_点击确认": {
         "recognition": {
-            "type": "TemplateMatch",
+            "type": "OCR",
             "param": {
-                "template": [
-                    "确定（遮罩）.png"
+                "roi": [
+                    476,
+                    507,
+                    339,
+                    141
                 ],
-                "green_mask": true
+                "expected": [
+                    "^确定$"
+                ]
             }
         },
         "pre_wait_freezes": 200,
@@ -211,10 +247,10 @@
         },
         "next": [
             "[JumpBack]领取_信箱_加载中重试",
+            "领取_信箱_达到上限",
             "[JumpBack]领取_信箱_点击确认",
             "领取_信箱_确认无道具",
-            "[JumpBack]领取_信箱_检查可领取",
-            "领取_信箱_达到上限"
+            "领取_信箱_检查可领取"
         ],
         "$__mpe_code": {
             "position": {
@@ -332,8 +368,8 @@
         "post_delay": 500,
         "$__mpe_code": {
             "position": {
-                "x": 2035,
-                "y": -475
+                "x": 1705,
+                "y": -455
             }
         }
     },
@@ -362,29 +398,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 2876,
-                "y": -892
-            }
-        }
-    },
-    "领取_点击确认": {
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "template": [
-                    "确定（遮罩）.png"
-                ],
-                "green_mask": true
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "post_wait_freezes": 1000,
-        "$__mpe_code": {
-            "position": {
-                "x": 3259,
-                "y": -342
+                "x": 2546,
+                "y": -872
             }
         }
     },
@@ -408,8 +423,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 1252,
-                "y": -535
+                "x": 992,
+                "y": -542
             }
         }
     },
@@ -438,6 +453,31 @@
             }
         }
     },
+    "领取_检查可领取": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    853,
+                    183,
+                    155,
+                    409
+                ],
+                "expected": [
+                    "领取"
+                ]
+            }
+        },
+        "next": [
+            "领取_页面内全部领取"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 2041,
+                "y": -419
+            }
+        }
+    },
     "领取_每周": {
         "recognition": {
             "type": "OCR",
@@ -463,8 +503,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 2591,
-                "y": -902
+                "x": 2261,
+                "y": -882
             }
         }
     },
@@ -493,63 +533,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 2307,
-                "y": -901
-            }
-        }
-    },
-    "领取_检查可领取": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    853,
-                    183,
-                    155,
-                    409
-                ],
-                "expected": [
-                    "领取"
-                ]
-            }
-        },
-        "next": [
-            "领取_页面内全部领取"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 2371,
-                "y": -439
-            }
-        }
-    },
-    "领取_页面内全部领取": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    728,
-                    583,
-                    309,
-                    86
-                ],
-                "expected": [
-                    "页面内全部领取"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "post_delay": 1000,
-        "next": [
-            "[JumpBack]领取_点击确认",
-            "领取_确认不存在结束"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 2677,
-                "y": -454
+                "x": 1977,
+                "y": -881
             }
         }
     },
@@ -573,8 +558,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 1622,
-                "y": -556
+                "x": 1309,
+                "y": -557
             }
         }
     },
@@ -607,8 +592,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 2021,
-                "y": -908
+                "x": 1691,
+                "y": -888
             }
         }
     },
@@ -637,12 +622,65 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 3118,
-                "y": -897
+                "x": 2788,
+                "y": -877
+            }
+        }
+    },
+    "领取_点击确认": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    476,
+                    507,
+                    339,
+                    141
+                ],
+                "expected": [
+                    "^确定$"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_wait_freezes": 1000,
+        "$__mpe_code": {
+            "position": {
+                "x": 2929,
+                "y": -322
+            }
+        }
+    },
+    "领取_确认不存在结束": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    476,
+                    507,
+                    339,
+                    141
+                ],
+                "expected": [
+                    "^确定$"
+                ]
+            }
+        },
+        "inverse": true,
+        "post_wait_freezes": 1000,
+        "$__mpe_code": {
+            "position": {
+                "x": 2696,
+                "y": -568
             }
         }
     },
     "领取_结束": {
+        "next": [
+            "公共_返回主页"
+        ],
         "$__mpe_code": {
             "position": {
                 "x": 5464,
@@ -650,47 +688,42 @@
             }
         }
     },
-    "领取_确认不存在结束": {
+    "领取_页面内全部领取": {
         "recognition": {
-            "type": "TemplateMatch",
+            "type": "OCR",
             "param": {
-                "template": [
-                    "确定（遮罩）.png"
+                "roi": [
+                    728,
+                    583,
+                    309,
+                    86
                 ],
-                "green_mask": true
+                "expected": [
+                    "页面内全部领取"
+                ]
             }
         },
-        "inverse": true,
-        "post_wait_freezes": 1000,
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "next": [
+            "[JumpBack]领取_点击确认",
+            "领取_确认不存在结束"
+        ],
         "$__mpe_code": {
             "position": {
-                "x": 2994,
-                "y": -580
+                "x": 2347,
+                "y": -434
             }
         }
     },
-    "$__mpe_group_领取信箱奖励_领取邮件与任务奖励": {
+    "$__mpe_external_公共_返回主页_领取邮件与任务奖励": {
         "$__mpe_code": {
             "position": {
-                "x": 3791,
-                "y": -947
-            },
-            "color": "green",
-            "childrenLabels": [
-                "领取_信箱",
-                "领取_信箱_全部领取",
-                "领取_信箱_加载中重试",
-                "领取_信箱_检查可领取",
-                "领取_信箱_点击确认",
-                "领取_信箱_确认已经在信箱",
-                "领取_信箱_确认无道具",
-                "领取_信箱_结束",
-                "领取_信箱_达到上限",
-                "领取_开始领取信箱",
-                "领取_结束"
-            ],
-            "width": 1918,
-            "height": 1287
+                "x": 5821,
+                "y": -454
+            }
         }
     }
 }

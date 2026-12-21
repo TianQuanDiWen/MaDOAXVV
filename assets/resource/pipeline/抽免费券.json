@@ -88,6 +88,9 @@
         "focus": {
             "Node.Recognition.Succeeded": "抽免费券：无可抽次数 不执行"
         },
+        "next": [
+            "公共_返回主页"
+        ],
         "$__mpe_code": {
             "position": {
                 "x": 2057,
@@ -323,6 +326,9 @@
         "focus": {
             "Node.Recognition.Succeeded": "抽免费券：任务结束"
         },
+        "next": [
+            "公共_返回主页"
+        ],
         "$__mpe_code": {
             "position": {
                 "x": 3457,

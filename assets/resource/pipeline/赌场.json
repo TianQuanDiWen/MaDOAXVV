@@ -112,6 +112,9 @@
         "focus": {
             "Node.Recognition.Succeeded": "赌场已经打满不执行后续任务"
         },
+        "next": [
+            "公共_返回主页"
+        ],
         "$__mpe_code": {
             "position": {
                 "x": 3014,
@@ -552,6 +555,9 @@
         "focus": {
             "Node.Recognition.Succeeded": "赌场任务结束"
         },
+        "next": [
+            "公共_返回主页"
+        ],
         "$__mpe_code": {
             "position": {
                 "x": 5605,

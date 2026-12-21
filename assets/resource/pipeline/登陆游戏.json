@@ -176,6 +176,9 @@
         },
         "post_delay": 1000,
         "timeout": 10000,
+        "next": [
+            "公共_返回主页"
+        ],
         "$__mpe_code": {
             "position": {
                 "x": 8213,
