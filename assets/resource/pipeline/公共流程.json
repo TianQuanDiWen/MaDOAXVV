@@ -300,7 +300,7 @@
                 ],
                 "green_mask": true,
                 "threshold": [
-                    0.45
+                    0.35
                 ]
             }
         },
