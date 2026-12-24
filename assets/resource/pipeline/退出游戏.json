@@ -3,188 +3,52 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1789520647894,
+            "lastSyncTime": 1798117930003,
             "isModifiedExternally": false,
             "isDeleted": false,
             "filePath": "D:\\Projects\\Python\\MaDOAXVV\\assets\\resource\\pipeline\\退出游戏.json",
             "savedViewport": {
-                "x": -3009,
-                "y": 76,
-                "zoom": 1.25
+                "x": -1941,
+                "y": 148,
+                "zoom": 1.5
             },
             "filename": "退出游戏",
-            "version": "v1.10.0"
+            "version": "v2.2.2"
         }
     },
-    "退出游戏_主页": {
-        "recognition": {
-            "type": "FeatureMatch",
+    "退出游戏_Steam停止": {
+        "action": {
+            "type": "Command",
             "param": {
-                "template": [
-                    "主页.png"
+                "exec": "powershell.exe",
+                "args": [
+                    "-NoProfile",
+                    "-NonInteractive",
+                    "-WindowStyle",
+                    "Hidden",
+                    "-Command",
+                    "$ErrorActionPreference = 'Stop'; $game = @(Get-Process -Name DOAX_VV -ErrorAction SilentlyContinue); if ($game.Count -eq 0) { exit 0 }; $steam = (Get-ItemProperty 'HKCU:\\Software\\Valve\\Steam' -Name SteamExe).SteamExe; Start-Process -FilePath $steam -ArgumentList '-silent','+app_stop','958260','1'; $game | Wait-Process -Timeout 20"
                 ]
             }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "post_delay": 1000,
-        "timeout": 15000,
-        "next": [
-            "退出游戏_点击选项"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 1698,
-                "y": 111
-            }
-        }
-    },
-    "退出游戏_开始": {
-        "action": {
-            "type": "Click",
-            "param": {
-                "target": [
-                    282,
-                    120,
-                    728,
-                    476
-                ],
-                "contact": 1
-            }
-        },
-        "post_delay": 500,
-        "timeout": 10000,
-        "next": [
-            "退出游戏_主页"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 1411,
-                "y": 118
-            }
-        }
-    },
-    "退出游戏_点击确认": {
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "template": [
-                    "确定（遮罩）.png"
-                ],
-                "green_mask": true
-            }
-        },
-        "pre_delay": 500,
-        "action": {
-            "type": "Click"
         },
         "next": [
             "退出游戏_结束"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 2982,
-                "y": 127
+                "x": 1807,
+                "y": 92
             }
         }
     },
-    "退出游戏_点击结束游戏": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    558,
-                    588,
-                    173,
-                    60
-                ],
-                "expected": [
-                    "结束游戏"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "post_wait_freezes": 200,
+    "退出游戏_开始": {
         "next": [
-            "退出游戏_点击确认",
-            "退出游戏_点击结束游戏"
+            "退出游戏_Steam停止"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 2673,
-                "y": 177
-            }
-        }
-    },
-    "退出游戏_点击选项": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    290,
-                    619,
-                    141,
-                    84
-                ],
-                "expected": [
-                    "选项"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "post_wait_freezes": 200,
-        "next": [
-            "退出游戏_确认已在选项",
-            "退出游戏_点击选项"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 2041,
-                "y": 144
-            }
-        }
-    },
-    "退出游戏_确认已在选项": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    591,
-                    64,
-                    120,
-                    45
-                ],
-                "expected": [
-                    "选项"
-                ]
-            }
-        },
-        "action": {
-            "type": "Scroll",
-            "param": {
-                "target": [
-                    295,
-                    161,
-                    734,
-                    481
-                ],
-                "dy": -120
-            }
-        },
-        "repeat": 10,
-        "next": [
-            "退出游戏_点击结束游戏",
-            "退出游戏_确认已在选项"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 2343,
-                "y": 124
+                "x": 1411,
+                "y": 118
             }
         }
     },
@@ -207,8 +71,8 @@
         },
         "$__mpe_code": {
             "position": {
-                "x": 3337,
-                "y": 133
+                "x": 2171,
+                "y": 88
             }
         }
     }

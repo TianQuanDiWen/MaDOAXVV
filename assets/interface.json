@@ -159,7 +159,7 @@
             "name": "退出游戏",
             "label": "🚪 退出游戏",
             "entry": "退出游戏_开始",
-            "description": "通过游戏内的退出选项退出游戏"
+            "description": "通过 Steam AppID 停止游戏，等待进程退出后结束任务"
         }
     ],
     "option": {
